@@ -1,0 +1,36 @@
+h2 {
+  font-size: 2em;
+  font-family: serif;
+  font-weight: bold;
+}
+
+h2 a {
+  color: #8a1538;
+  text-decoration: none;
+  font-weight: bold;
+  position: relative;
+  transition: color 0.2s;
+  cursor: pointer;
+}
+
+h2 a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 4px;
+  background: #8a1538;
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+  pointer-events: none;
+}
+
+h2 a:hover::after,
+h2 a:focus::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
